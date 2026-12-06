@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Favourites | Sree Laxmi Furniture</title>
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="stylesheet" href="CSS/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="product-header">
+        <a href="index.html" class="back-home">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+        <h2>SREE LAXMI FURNITURE</h2>
+    </header>
+
+    <section class="products-section">
+
+        <div class="products-heading">
+            <h1>My Favourite Products ♡</h1>
+            <p>Your saved furniture collection.</p>
+        </div>
+
+        <div class="products-container" id="favourites-container">
+        </div>
+
+    </section>
+
+    <footer class="products-footer">
+        <p>© 2026 SREE LAXMI FURNITURE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        const products = [
+            {
+                name: "Modern Sofa",
+                image: "images/sofa.jpg",
+                page: "sofas.html"
+            },
+            {
+                name: "Luxury Sofa",
+                image: "images/sofa.jpg",
+                page: "sofas.html"
+            },
+            {
+                name: "Premium Sofa",
+                image: "images/sofa.jpg",
+                page: "sofas.html"
+            },
+            {
+                name: "Modern Bed",
+                image: "images/bed.jpg",
+                page: "beds.html"
+            },
+            {
+                name: "Modern Dining Table",
+                image: "images/dinning-table.jpg",
+                page: "dining-tables.html"
+            },
+            {
+                name: "Premium Mattress",
+                image: "images/mattress.jpg",
+                page: "mattresses.html"
+            },
+            {
+                name: "Steel Almirah",
+                image: "images/steel-almirah.jpg",
+                page: "steel-almirahs.html"
+            },
+            {
+                name: "Office Chair",
+                image: "images/office-chair.jpg",
+                page: "office-chairs.html"
+            },
+            {
+                name: "Office Table",
+                image: "images/office-table.jpg",
+                page: "office-tables.html"
+            },
+            {
+                name: "Bean Bag",
+                image: "images/bean-bag.jpg",
+                page: "bean-bags.html"
+            },
+            {
+                name: "Dressing Table",
+                image: "images/dressing-table.jpg",
+                page: "dressing-tables.html"
+            },
+            {
+                name: "Modern Chair",
+                image: "images/chair.jpg",
+                page: "chairs.html"
+            }
+        ];
+
+
+        const container = document.getElementById("favourites-container");
+
+        const favourites = JSON.parse(
+            localStorage.getItem("favouriteProducts") || "[]"
+        );
+
+        const savedProducts = products.filter(product =>
+            favourites.includes(product.name)
+        );
+
+        if (savedProducts.length === 0) {
+            container.innerHTML =
+                "<p>No favourite products saved yet. Explore our furniture collection!</p>";
+        } else {
+            savedProducts.forEach(product => {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+
+                        <div class="product-info">
+    <h3>${product.name}</h3>
+    <p>Price: Contact for price</p>
+
+    <a href="${product.page}" class="whatsapp-btn">
+        View Product
+    </a>
+
+    <button class="remove-favourite" onclick="removeFavourite('${product.name}')">
+        Remove ♥
+    </button>
+</div>
+                    </div>
+                `;
+            });
+        }
+        function removeFavourite(productName) {
+            let favourites = JSON.parse(
+                localStorage.getItem("favouriteProducts") || "[]"
+            );
+
+            favourites = favourites.filter(item => item !== productName);
+
+            localStorage.setItem(
+                "favouriteProducts",
+                JSON.stringify(favourites)
+            );
+
+            location.reload();
+        }
+    </script>
+    
+
+</body>
+
+</html>

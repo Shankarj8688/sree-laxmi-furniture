@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dressing Tables | Sree Laxmi Furniture</title>
+    <meta name="description"
+        content="Discover elegant dressing tables at Sree Laxmi Furniture in Kapra, Hyderabad. Explore available designs and contact us for details.">
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/products.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="product-header">
+        <a href="index.html" class="back-home">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+
+        <h2>SREE LAXMI FURNITURE</h2>
+    </header>
+
+
+    <!-- Dressing Table Products -->
+    <section class="products-section">
+
+        <div class="products-heading">
+            <h1>Our Dressing Table Collection</h1>
+            <p>Discover elegance, functionality and modern dressing table designs.</p>
+        </div>
+
+
+        <div class="products-container">
+
+            <!-- Product 1 -->
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="images/dressing-table.jpg" alt="Modern Dressing Table" class="zoom-image"
+                        onclick="openImage(this.src)">
+
+                    <button class="favourite-btn" type="button" aria-label="Add Modern Dressing Table to favourites">
+                        ♡
+                    </button>
+                </div>
+
+                <div class="product-info">
+
+                    <h3>Modern Dressing Table</h3>
+
+                    <p class="product-price">
+                        Price: Contact for price
+                    </p>
+
+                    <p>
+                        <strong>Size:</strong> Contact for details
+                    </p>
+
+                    <p>
+                        <strong>Colour:</strong> Multiple options available
+                    </p>
+
+                    <a class="whatsapp-btn"
+                        href="https://wa.me/919959403126?text=Hello%2C%20I%20am%20interested%20in%20the%20Modern%20Dressing%20Table.%20Please%20share%20the%20price%2C%20available%20sizes%20and%20more%20details."
+                        target="_blank" rel="noopener">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Enquire on WhatsApp
+
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="products-footer">
+        <p>© 2026 SREE LAXMI FURNITURE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll(".favourite-btn").forEach(button => {
+
+            const productName = button.closest(".product-card")
+                .querySelector("h3").textContent.trim();
+
+            let favourites = JSON.parse(
+                localStorage.getItem("favouriteProducts") || "[]"
+            );
+
+            if (favourites.includes(productName)) {
+                button.textContent = "♥";
+            }
+
+            button.addEventListener("click", () => {
+
+                let saved = JSON.parse(
+                    localStorage.getItem("favouriteProducts") || "[]"
+                );
+
+                if (saved.includes(productName)) {
+                    saved = saved.filter(item => item !== productName);
+                    button.textContent = "♡";
+                } else {
+                    saved.push(productName);
+                    button.textContent = "♥";
+                }
+
+                localStorage.setItem(
+                    "favouriteProducts",
+                    JSON.stringify(saved)
+                );
+            });
+        });
+    </script>
+    <a href="https://wa.me/919959403126?text=Hello%20Sree%20Laxmi%20Furniture%2C%20I%20need%20some%20information."
+        class="floating-whatsapp" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+        WhatsApp
+    </a>
+    <script>
+        function openImage(imageSrc) {
+            const preview = document.createElement("div");
+
+            preview.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        cursor: zoom-out;
+    `;
+
+            preview.innerHTML = `
+        <img src="${imageSrc}"
+        style="max-width:90%; max-height:90%; object-fit:contain;">
+    `;
+
+            preview.onclick = () => preview.remove();
+
+            document.body.appendChild(preview);
+        }
+    </script>
+</body>
+
+</html>
