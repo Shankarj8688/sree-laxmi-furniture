@@ -82,7 +82,7 @@
 
 
 /* ==============================
-   PRODUCT IMAGE
+   PRODUCT IMAGE - FIXED
 ============================== */
 
 .product-image {
@@ -91,12 +91,14 @@
     height: 250px;
     flex-shrink: 0;
     overflow: hidden;
+    background: #f8f8f8;
 }
 
 .product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     display: block;
 }
 
@@ -237,7 +239,7 @@
     }
 
     .product-image {
-        height: 230px;
+        height: 250px;
     }
 
     .products-section {
