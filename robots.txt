@@ -1,3 +1,5 @@
 
 User-agent: *
 Allow: /
+
+Sitemap: https://sree-laxmi-furniture.shankarjarupula5820.workers.dev/sitemap.xml
